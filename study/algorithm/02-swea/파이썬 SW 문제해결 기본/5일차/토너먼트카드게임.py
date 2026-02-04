@@ -16,7 +16,7 @@ for test_case in range(1, T+1):
         if len(players) == 1:
             return players[0]
 
-        mid = len(players)//2
+        mid = (len(players)+1)//2 # 홀수일 경우 왼편이 한명더 많아야 하기 때문에
         left = tournament(players[:mid])
         right = tournament(players[mid:])
 
