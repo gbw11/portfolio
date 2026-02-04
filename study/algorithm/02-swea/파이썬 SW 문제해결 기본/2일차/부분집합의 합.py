@@ -1,10 +1,29 @@
 T = int(input())
-arr = [i for i in range(1,13)]
-for test_case in range(1, T+1):
-  N, K = map(int, input().split())
+arr = [i for i in range(1, 13)]
+for test_case in range(1, T + 1):
+  n, k = map(int, input().split())
 
-  start = 0
-  end = N
+  cnt = 0
+
+
+  def dfs(arr, n, k, idx=0, current=[]):
+    global cnt
+    #   목표값 초과하면 바로 탈출(가지치기)
+    if len(current) > n or sum(current) > k:
+      return
+
+    if idx == len(arr):
+      if len(current) == n and sum(current) == k:
+        cnt += 1
+      return
+    # 현재원소 포함 x
+    dfs(arr, n, k, idx + 1, current)
+    # 현재 원소 포함 o
+    dfs(arr, n, k, idx + 1, current + [arr[idx]])
+
+
+  dfs(arr, n, k)
+  print(f'#{test_case}', cnt)
 
 
 ## 강민이가 보내준 코드
