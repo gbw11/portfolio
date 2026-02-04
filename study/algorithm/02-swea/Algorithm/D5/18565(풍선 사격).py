@@ -3,6 +3,11 @@
 n = int(input())
 arr = list(map(int, input().split()))
 
+max_score = 0
+def dfs(arr, idx=1, num,sum_score):
+    global max_score
+    if sum_score < max_score:
+        return
 
-def dfs(arr, idx, num):
-
+    if arr[idx-1]*arr[idx+1] > max_score:
+        max_score
