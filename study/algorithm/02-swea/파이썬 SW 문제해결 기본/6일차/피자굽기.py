@@ -5,20 +5,18 @@ for tc in range(1, T+1):
     pizza_num = [i for i in range(len(pizza))] # 피자의 번호를 저장하기 위한 리스트 생성
     oven = [] 
     for _ in range(n):  # 초기 오븐 상태 만들기
-        oven.append((pizza.pop(0), pizza_num.pop(0)))
+        oven.append([pizza.pop(0), pizza_num.pop(0)])
 
-    while True:
-        if len(oven)<=1: #oven에 1개 남으면 정지
-            result = oven[0][1] # 오븐의 남은 1개의 피자 순서를 저장
-            break
+    while len(oven) > 1:
+        cheese, num = oven.pop(0) # 맨 앞 피자 꺼내기
+        cheese //= 2
 
-        for i in range(n): # pizza에서 빼서 oven에 넣고 남은양 //2 하는거 구현완료
-            if oven[i][0] == 0:
-                oven.pop(i)
-                if pizza:
-                    oven.insert(i, (pizza.pop(0), pizza_num.pop(0)))
+        if cheese == 0:
+            if pizza: #남은 피자 존재하면
+                oven.append([pizza.pop(0), pizza_num.pop(0)])
+        else:
+            oven.append([cheese, num]) # 피자양 반으로 줄여서 젤 뒤로 넣기
 
-            else:
-                oven[i][0] //= 2
+    result = oven[0][1] + 1
 
-    print(f'#{tc}', result)        
+    print(f'#{tc}', result) 
