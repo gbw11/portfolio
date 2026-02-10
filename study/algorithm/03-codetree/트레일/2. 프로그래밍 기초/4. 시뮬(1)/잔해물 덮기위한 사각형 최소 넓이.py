@@ -1,3 +1,4 @@
+
 y1, x1, y2, x2 = map(int, input().split())
 i1, j1, i2, j2 = map(int, input().split())
 
