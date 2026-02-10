@@ -14,7 +14,7 @@ for i in range(4):
     nx = x + dxs[i]
 
     # 행렬 벗어나면 정지
-    if not in_range(ny, nx):
+    # if not in_range(ny, nx):
         # return
     
 ## ==============w 정답 코드=====
