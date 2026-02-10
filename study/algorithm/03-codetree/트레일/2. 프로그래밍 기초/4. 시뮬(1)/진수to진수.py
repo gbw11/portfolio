@@ -4,16 +4,19 @@ n = input()
 # Please write your code here.
 
 # n을 a진수에서 10진수로 바꾸기
-num = 10
-result = []
-p = 1
-while True:
-    if n//num == n:
-        break
-    
-    result.append(n//num * p)
-    num *= 10
-    p *= a
 
-number = sum(result)
+decimal = 0
+for digit in n:
+    decimal = decimal*a + int(digit)
 
+
+if decimal == 0:
+    print(0)
+
+else:
+    res = ''
+    while decimal > 0 :
+        res = str(decimal % b) + res
+        decimal //= b
+
+    print(res)
