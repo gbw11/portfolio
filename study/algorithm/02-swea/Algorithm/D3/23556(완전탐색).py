@@ -42,3 +42,6 @@ def recur(num=0):
 
 recur()
 print(cnt)
+
+
+
