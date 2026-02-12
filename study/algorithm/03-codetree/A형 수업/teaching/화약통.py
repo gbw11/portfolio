@@ -95,22 +95,33 @@ for y in range(n):
 
 # 들어온 방향 고려하지 말고 일단 연쇄 반응부터  진행해보기
 
-temps = [[0] * n for _ in range(n)] # 임시배열 생성
+temps = [[0] * n for _ in range(n)] # 터져야 할 곳 기록
 def in_range(y, x):
     return 0 <= y < n and 0 <= x < n
 
 dys, dxs = [-1, 0, 1, 0], [0, 1, 0, -1]
 
+next_arr = [rows[:] for rows in arr] # 터진 결과 기록
+
 for x in range(n):
     for y in range(n):
         if arr[y][x] != 0:
-            tmps[y][x] = 1 # 터져야 할 부분에 1 체크
-            if arr[y][x] == 1:
-                pass # 자기만 터지면 되니깐 더이상의 반복 필요없음
-            else:    
-                for dy, dx in zip(dys, dxs):
-                    for k in range(1, arr[y][x]):
-                    ny = y + dy
-                    nx = x + dx
+            temps[y][x] = 1 # 터져야 할 부분에 1 체크
+            next_arr[y][x] = 0 # 터진 부분에 0
+            
+            for dy, dx in zip(dys, dxs):
+                for k in range(1, arr[y][x]):
+                ny = y + dy * k
+                nx = x + dx * k
 
-                    if not in_range(ny, nx): continue
+                if not in_range(ny, nx): continue
+                temps[ny][nx] = 1
+                next_arr[ny][nx] = 0
+
+            # 연쇄 1 폭탄들 찾기
+            for y in range(n):
+                for x in range(n):
+                    if temps[y][x] == 1 and next_arr[y][x] != 0:
+                        # 터진 곳이니깐 이제 0으로 바꿔주고
+                        temps[y][x] = 0
+                    
