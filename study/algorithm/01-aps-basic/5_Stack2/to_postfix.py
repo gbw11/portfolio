@@ -31,4 +31,8 @@ for token in infix:
                 top -= 1
             top += 1  # push
             stack[top] = token
-    print(postfix, stack)
+    print(postfix, stack, top)  # 처리 단계별로 상태 출력
+while top > -1:                 # 바깥 괄호가 없는 경우 '6+5*(2-8)/2'
+    top -= 1                    # 스택의 모든 연산자 pop
+    postfix += stack[top + 1]
+print(postfix)
