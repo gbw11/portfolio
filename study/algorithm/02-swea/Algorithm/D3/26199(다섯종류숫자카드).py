@@ -25,7 +25,7 @@ def recur(n=0):
 recur()
 print(cnt)
 '''
-```
+
 ### 중복순열로 해결하기
 
 numbers = [int(ch) for ch in input()]
