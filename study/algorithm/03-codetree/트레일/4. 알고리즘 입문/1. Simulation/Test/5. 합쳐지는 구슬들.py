@@ -24,11 +24,11 @@ mapper = {
 for i in range(len(d)):
     d[i] = mapper[d[i]] # 숫자로 변환 완료!
 
-# 판에 (w, d) = (무게, 방향) 기록
+# 판에 (w, d) = (무게, 방향, 순서) 기록
 board = [[0] * n for _ in range(n)]
 
 for i in range(m):
-    board[r[i]][c[i]] = (w[i], d[i])
+    board[r[i]][c[i]] = (w[i], d[i], i+1)
 
 #다음 상황을 기록하는 함수
 def in_range(y, x):
@@ -46,19 +46,19 @@ def change():
                 # 벽과 충돌했다면 
                 if not in_range(ny,nx):
                     # 위치는 그대로에 방향정보만 바꿔서 기록
-                    temp[y][x] = (p[0], (p[1] + 2) % 4)
+                    temp[y][x] = (p[0], (p[1] + 2) % 4, p[2])
                     continue
 
                 # 다음 위치에 저장할 때 / 다음 위치가 비어있는지, 다른게 들어있는지 체크 필요
                 # 다음 위치가 비었다면
                 if temp[ny][nx] == 0:
-                    temp[ny][nx] = (p[0], p[1])
+                    temp[ny][nx] = (p[0], p[1], p[2])
                 # 충돌이 발생한다면
                 else:
-                    if temp[ny][nx][0] >= board[y][x][0]:
-                        temp[ny][nx] = (p[0]+ temp[ny][nx][0], temp[ny][nx][1])
+                    if temp[ny][nx][2] > board[y][x][2]:
+                        temp[ny][nx] = (p[0]+ temp[ny][nx][0], temp[ny][nx][1], temp[ny][nx][2])
                     else:
-                        temp[ny][nx] = (p[0]+ temp[ny][nx][0], board[y][x][1])
+                        temp[ny][nx] = (p[0]+ temp[ny][nx][0], p[1], p[2])
     # 진행 완료된 결과를 돌려준다.
     return temp
 
