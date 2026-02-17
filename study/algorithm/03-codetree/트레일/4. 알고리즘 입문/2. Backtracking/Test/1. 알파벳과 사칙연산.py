@@ -1,16 +1,45 @@
-'''
-a ~ f , +, - ,* 기호로만 이루어져 있는 길이가 n인 식
+expression = input()
 
-소문자에 1~4의 정수 중 적절한 수를 집어 넣어 식의 결과를 최대로 하는 프로그램을 작성
+# Please write your code here.
 
-*이 우선순위 연산이 아닌 모든 연산의 우선순위가 전부 같다고 가정
-ex 3-2*3 => 1*3 =>3 으로 계산하기
-'''
-text = input()
+letters = list(set(ch for ch in expression if ch.isalpha()))
 
-alphabet = ['a', 'b', 'c', 'd', 'e', 'f']
+max_value = float('-inf')
 
-for ch in text:
-    if ch in alphabet:
-        pass
-    
+def calculate(mapping):
+    result = mapping[expression[0]]
+    i = 1
+
+    while i < len(expression):
+        op = expression[i]
+        num = mapping[expression[i+1]]
+
+        if op == '+':
+            result += num
+
+        elif op == '-':
+            result -= num
+
+        else: # op : *
+            result *= num
+
+        i += 2
+    return result
+
+
+def dfs(idx, mapping):
+    global max_value
+
+    if idx == len(letters):
+        val = calculate(mapping)
+        max_value = max(max_value, val)
+        return
+
+    for num in range(1, 5):
+        mapping[letters[idx]] = num
+        dfs(idx + 1, mapping)
+        del mapping[letters[idx]]
+
+dfs(0, {})
+
+print(max_value)
