@@ -27,7 +27,7 @@ def explode(y, x, type):
         for dy in [-1, 1]:
             for k in range(1, 3):
                 ny = y + dy * k
-                nx = x
+                nx = x + dx * k
                 if in_range(ny, nx):
                     exploded.append((ny, nx))
 
