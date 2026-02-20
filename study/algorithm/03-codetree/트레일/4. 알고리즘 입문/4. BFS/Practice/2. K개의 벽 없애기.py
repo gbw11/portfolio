@@ -12,57 +12,43 @@ c2 -= 1
 
 # Please write your code here.
 
-# k개의 벽을 없앤 그리드를 만든다음에
-# 그 안에서 dfs를 진행한다.
 
-blocks = []
-for y in range(n):
-    for x in range(n):
-        if grid[y][x] == 1:
-            blocks.append((y, x))
-
-visited = [[-1] * n for _ in range(n)]
+# 3차원 배열, 2차원 배열 위에 벽을 부순 횟수를 저장한다.
+dist = [[[-1] * (k + 1) for _ in range(n)] for _ in range(n)]
 
 
 def in_range(y, x):
     return 0 <= y < n and 0 <= x < n
 
-def dfs(sy, sx):
-    q = deque()
-    visited[sy][sx] = 0
 
-    q.append((sy, sx))
+def bfs(sy, sx):
+    q = deque()
+    dist[sy][sx][0] = 0
+    q.append((sy, sx, 0))
 
     while q:
-        y, x = q.popleft()
+        y, x, broken = q.popleft()
+
         if y == r2 and x == c2:
-            return
+            return dist[y][x][broken]
 
         for dy, dx in [(-1, 0), (0, 1), (1, 0), (0, -1)]:
             ny = y + dy
-            nx = x + dy
-            if in_range(ny, nx) and visited[ny][nx] == -1:
-                if grid[ny][nx] == 0:
-                    visited[ny][nx] = visited[y][x] + 1
-                    q.append((ny, nx))
+            nx = x + dx
+            if not in_range(ny, nx):
+                continue
 
-    return
+            # 빈 칸
+            if grid[ny][nx] == 0 and dist[ny][nx][broken] == -1:
+                dist[ny][nx][broken] = dist[y][x][broken] + 1
+                q.append((ny, nx, broken))
+
+            # 벽인데 부술 수 있는 경우
+            elif grid[ny][nx] == 1 and broken < k and dist[ny][nx][broken + 1] == -1:
+                dist[ny][nx][broken + 1] = dist[y][x][broken] + 1
+                q.append((ny, nx, broken + 1))
+
+    return -1
 
 
-
-
-# path = []
-# result = []
-# def recur(lev, start):
-#     if lev == k:
-#         result.append(path)
-#         return
-
-#     for i in range(start, k):
-#         path.append(i)
-#         recur(lev + 1, i + 1)
-#         path.pop()
-
-# recur(0, 0)
-
-# for
+print(bfs(r1, c1))
