@@ -1,5 +1,5 @@
-num = 456789
-# num = int(input())
+#num = 456789
+num = int(input())
 c = [0] * 12    # c[10], c[11]은 항상 0, run확인을 위한 여분
 
 for _ in range(6):  # 단순 반복 6회
