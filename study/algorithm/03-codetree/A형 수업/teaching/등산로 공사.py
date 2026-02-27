@@ -1,57 +1,56 @@
-from collections import deque
-
 n, k = map(int, input().split())
 
 grid = [list(map(int, input().split())) for _ in range(n)]
 
 
-start_pos= []
+def in_range(y, x):
+    return 0 <= y < n and 0 <= x < n
 
-max_height = max(max(rows) for rows in grid)
+
+dys, dxs = [0, 0, 1, -1], [1, -1, 0, 0]
+
+visited = [[False]*n for _ in range(n)]
+
+
+ans = 0
+def dfs(y, x, used_k, length):
+    global ans, max_height
+
+    visited[y][x] = True
+    ans = max(ans, length)
+
+    for dy, dx in zip(dys, dxs):
+        ny = y + dy
+        nx = x + dx
+        if not in_range(ny, nx):
+            continue
+
+        if grid[ny][nx] < grid[y][x] and not visited[ny][nx]:
+            dfs(ny, nx, used_k, length + 1)
+
+        elif grid[ny][nx] >= grid[y][x] and not visited[ny][nx]:
+
+            needed = grid[ny][nx] - (grid[y][x] - 1)
+
+            if used_k + needed <= k:
+                new_height = grid[ny][nx] - needed
+                if new_height < 1:
+                    continue
+
+                original = grid[ny][nx]
+                grid[ny][nx] -= needed
+                dfs(ny, nx, used_k + needed, length+1)
+                grid[ny][nx] = original
+
+    visited[y][x] = False
+
+    return
+
+max_height = max(max(row) for row in grid)
 
 for y in range(n):
     for x in range(n):
         if grid[y][x] == max_height:
-            start_pos.append((y, x))
-
-
-def in_range(y, x):
-    return 0 <= y < n and 0 <= x < n
-
-def can_go(y, x, ny, nx):
-    if not in_range(ny, nx):
-        return False
-
-    if grid[ny][nx] >= grid[y][x]:
-        return False
-    
-    if visited[ny][nx] != -1:
-        return False
-
-    return True
-
-def dfs(sy, sx):
-    q = deque()
-    visited = [[-1]*n for _ in range(n)]
-    visited[sy][sx] = 1
-    q.append((sy, sx))
-
-    while q:
-        y, x = q.popleft()
-        for dy, dx in [(0,1), (1,0), (0,-1), (-1,0)]:
-            ny = y + dy
-            nx = x + dx
-
-            if can_go(y, x, ny, nx):
-                visited[ny][nx] = visited[y][x] + 1
-                q.append((ny, nx))
-
-    return max(max(rows) for rows in grid)
-
-ans = 0
-for sy, sx in start_pos:
-    val = dfs(sy, sx)
-    if val > ans:
-        ans = val
-
+            dfs(y, x, 0, 1)
+            
 print(ans)
