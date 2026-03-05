@@ -32,6 +32,7 @@ for tc in range(1, T+1):
     for _ in range(m):
         a, b = map(int, input().split())
         graph[a].append(b)
+        # 나보다 작은 학생의 그래프 임으로 
         rgraph[b].append(a)
 
     ans = 0
@@ -40,7 +41,8 @@ for tc in range(1, T+1):
 
         bigger = bfs(i, graph)
         smaller = bfs(i, rgraph)
-
+        
+        # 큰학생 + 작은학생 == 전체-나 이면 내 위치 알 수 있음
         if bigger + smaller == n-1:
             ans += 1
 
