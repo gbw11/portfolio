@@ -4,27 +4,26 @@ for tc in range(1, T+1):
     n = int(input())
     trees = list(map(int, input().split()))
 
-
-    day = 0
     target = max(trees)
 
-    while True:
-        # 홀수번째 날이면 +1
-        if day%2==1:
-            for tree in trees:
-                if tree<target-1:
-                    tree +=1
-                    break
+    one = 0
+    two = 0
 
-        # 짝수번째 날이면 +2
-        else:
-            for tree in trees:
-                if tree < target-2:
-                    tree +=2
-                    break
-        day += 1
+    for t in trees:
+        diff = target - t
+        two += diff // 2
+        one += diff % 2
 
-        if sum(trees) >= target*n:
-            break
+    if one > two:
+        ans = one * 2 - 1
+    else:
+        remain = two - one
+        ans = one * 2
+        ans += (remain // 3) * 4
 
-    print(f'#{tc}', day)
+        if remain % 3 == 1:
+            ans += 2
+        elif remain % 3 == 2:
+            ans += 3
+
+    print(f'#{tc}', ans)
