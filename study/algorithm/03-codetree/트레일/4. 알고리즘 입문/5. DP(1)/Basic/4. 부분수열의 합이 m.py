@@ -5,12 +5,11 @@ arr = list(map(int, input().split()))
 
 dp = [float('inf')]*(m+1)
 
+dp[0] = 0
 
-for i in range(1, n+1):
-    for j in range(m,-1,-1):
-        if j >= arr[i]:
-            dp[j] = min(dp[j], dp[j]-arr[i])
+for i in range(n):
+    for j in range(m,arr[i]-1,-1):
+        if dp[j-arr[i]] != float('inf'):
+            dp[j] = min(dp[j], dp[j-arr[i]]+1)
 
-
-print(dp)
-print(dp[m])
+print(dp[m] if dp[m] != float('inf') else -1)
