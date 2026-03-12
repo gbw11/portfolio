@@ -1,5 +1,6 @@
 from collections import deque
 
+# 벽돌의 연쇄작용
 def bfs(sy,sx):
     q = deque()
     visited = [[False]*w for _ in range(h)]
@@ -14,6 +15,21 @@ def bfs(sy,sx):
                 ny = y + dy*d
                 nx = x + dx*d
                 if 0 <= ny < h and 0 <= nx < w:
+
+# 중력 작용함수
+def gravity(arr):
+    nxt_arr = [[0] * w for _ in range(h)]
+    for x in range(w):
+        tmp = []
+        for y in range(h):
+            if arr[y][x] != 0:
+                tmp.append(arr[y][x])
+
+        tmp = [0] * (h - len(tmp)) + tmp[:]
+        for i in range(h):
+            nxt_arr[i][x] = tmp[i]
+
+    return nxt_arr
 
 
 t = int(input())
