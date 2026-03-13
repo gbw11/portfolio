@@ -12,4 +12,5 @@ for i in range(n):
         if dp[j-w[i]] != -1:
             dp[j] = max(dp[j], dp[j-w[i]]+v[i])
 
-print(dp[m])
+# 정확히 m이 될때가 아니라 m 이하에서 최대를 구하는 거기 때문에!
+print(max(dp))
