@@ -7,12 +7,10 @@ p = [job[2] for job in jobs]
 # Please write your code here.
 
 dp = [0]*n
-for i in range(n):
-    dp[i] = p[i]
 
 for i in range(1, n):
     for j in range(i):
         if e[j] < s[i]:
-            dp[i] = max(dp[j]+p[i], dp[i])
+            dp[i] += p[j]
 
 print(max(dp))
