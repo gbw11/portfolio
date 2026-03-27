@@ -50,4 +50,4 @@ for tc in range(1, t+1):
     if best_diff == float("inf"):
         print(f"#{tc}", -1)
     else:
-        print(f'#{tc}', best_diff)    
+        print(f'#{tc}', best_diff)
