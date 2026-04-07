@@ -38,9 +38,8 @@ def Union(a, b):
 
     if root_a != root_b:
         parent[root_b] = root_a
-parent=[]
-for i in range(27):
-    parent.append(i)
+
+parent=[i for i in range(27)]
 
 n = int(input())
 for _ in range(n):
@@ -48,23 +47,20 @@ for _ in range(n):
     a = d[a]
     b = d[b]
     Union(a, b)
-print(parent)
 
-parent.sort()
+# parent.sort()
 
-team = 0
-member = []
-idx = 0
-while idx < 27:
-    n = len(member)
-    for j in range(idx+1, 27):
-        if parent[idx] == parent[j]:
-            member.append(parent[j])
-        else:
-            idx = j
-    if n != len(member):
-        team += 1
-        member.append(parent[idx])
+res = []
+for x in range(1, 27):
+    res.append(Find(x))
 
-print(team)
-print(member)
+res.sort()
+
+ans = []
+for i in range(25):
+    if res[i]==res[i+1]:
+       ans.append(res[i])
+sub_ans = set(ans)
+print(len(sub_ans))
+print(26-len(sub_ans)-len(ans))
+
