@@ -1,8 +1,8 @@
 # . : 평지, *:벽돌,  #:강철, -:물
-import sys
+# import sys
 # sys.stdin = open("input.txt", "r")
 
-sys.stdin = open(r"C:\Users\USER\OneDrive\바탕 화면\git data\first_repo\TEST\배틀싸피대비문제\input2.txt", "r")
+# sys.stdin = open(r"C:\Users\USER\OneDrive\바탕 화면\git data\first_repo\TEST\배틀싸피대비문제\input2.txt", "r")
 
 def move(y, x, cnt):
     if cnt == len(activate):
@@ -62,13 +62,13 @@ def move(y, x, cnt):
     
     return move(y, x, cnt+1)
 
-t = int(sys.stdin.readline())
+t = int(input())
 for tc in range(1, t+1):
     # h: 높이, w:너비
-    h, w = map(int, sys.stdin.readline().split())
-    grid = [list(sys.stdin.readline().strip()) for _ in range(h)]
-    n = int(sys.stdin.readline())
-    activate = sys.stdin.readline().strip()
+    h, w = map(int, input().split())
+    grid = [list(input().strip()) for _ in range(h)]
+    n = int(input())
+    activate = input().strip()
     
     
     found = False
@@ -82,4 +82,64 @@ for tc in range(1, t+1):
             break
     print(f"#{tc}", end=" ")
     for row in answer:
-        print("".join(row))  
+        print("".join(row))
+
+
+
+
+#==========================gpt코드(단순 시뮬레이션)============================
+t = int(input())
+
+for tc in range(1, t+1):
+    h, w = map(int, input().split())
+    grid = [list(input().strip()) for _ in range(h)]
+    n = int(input())
+    cmds = input().strip()
+
+    # 방향 설정
+    dy = [-1, 1, 0, 0]
+    dx = [0, 0, -1, 1]
+    dir_map = {'U':0, 'D':1, 'L':2, 'R':3}
+    tank = ['^', 'v', '<', '>']
+
+    # 탱크 위치 찾기
+    for y in range(h):
+        for x in range(w):
+            if grid[y][x] in tank:
+                d = tank.index(grid[y][x])
+                ty, tx = y, x
+
+    # 명령 수행
+    for cmd in cmds:
+        # 🔫 포탄
+        if cmd == 'S':
+            ny, nx = ty, tx
+            while True:
+                ny += dy[d]
+                nx += dx[d]
+
+                if not (0 <= ny < h and 0 <= nx < w):
+                    break
+                if grid[ny][nx] == '#':
+                    break
+                if grid[ny][nx] == '*':
+                    grid[ny][nx] = '.'
+                    break
+
+        # 🚶 이동
+        else:
+            d = dir_map[cmd]
+            grid[ty][tx] = tank[d]
+
+            ny = ty + dy[d]
+            nx = tx + dx[d]
+
+            if 0 <= ny < h and 0 <= nx < w and grid[ny][nx] == '.':
+                grid[ty][tx] = '.'
+                grid[ny][nx] = tank[d]
+                ty, tx = ny, nx
+
+    # 출력
+    print(f"#{tc}", end=" ")
+    for row in grid:
+        print("".join(row))
