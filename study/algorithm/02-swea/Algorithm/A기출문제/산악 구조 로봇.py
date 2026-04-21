@@ -19,8 +19,10 @@ def dijkstra():
             if not (0 <= ny < n and 0 <= nx < n):
                 continue
             diff = grid[ny][nx] - grid[y][x]
-            if diff >= 0:
+            if diff > 0:
                 move_cost = diff*2
+            elif diff == 0:
+                move_cost = 1
             else:
                 move_cost = 0
             new_cost = cost + move_cost
