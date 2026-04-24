@@ -19,7 +19,7 @@ for tc in range(1, t + 1):
             start = que.popleft()
 
             for s in selected:
-                if adj_matrix[start][s] == 1 and visited[s] != True:
+                if adj_matrix[start][s] == 1 and not visited[s]:
                     que.append(s)
                     visited[s] = True
 
