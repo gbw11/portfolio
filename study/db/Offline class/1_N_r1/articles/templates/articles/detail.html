@@ -40,6 +40,14 @@
         {% for comment in comments %}
         <li>
             {{comment.user}} - {{comment.content}}
+
+            <!--댓글 삭제 버튼이 로그인한 유저와 댓글을 쓴 유저가 같을때-->
+            {% if request.user == comment.user %}
+                <form action="{% url "articles:comments_delete" article.pk comment.pk%}" method = "POST">
+                    {% csrf_token %}
+                    <input type="submit" value='댓글 삭제'>
+                </form>
+            {% endif %}
         </li>
         {% endfor %}
     </ul>

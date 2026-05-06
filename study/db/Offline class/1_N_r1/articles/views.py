@@ -4,6 +4,9 @@ from django.shortcuts import render, redirect
 from .models import Article, Comment
 from .forms import ArticleForm, CommentForm
 
+from django.contrib.auth.decorators import login_required
+from django.views.decorators.http import require_http_methods, require_GET, require_POST
+
 
 def index(request):
     # QuerySet API -> 전체 데이터 조회 : Article.objects.all()
@@ -15,7 +18,7 @@ def index(request):
 
     return render(request, 'articles/index.html', context)
 
-
+@require_http_methods(["GET"])
 def detail(request, pk):
     # QuerySet API -> 단일 데이터 조회 : get
     article = Article.objects.get(pk=pk)
@@ -35,6 +38,8 @@ def detail(request, pk):
 
 
 # 페이지 렌더링 + 리다이렉트 (if-else구조)
+@login_required
+@require_http_methods(["POST", "GET"])
 def create(request):
     # submit버튼 눌렀을 때
     # print(request)
@@ -61,6 +66,8 @@ def create(request):
     }
     return render(request, 'articles/create.html', context)
 
+@login_required
+@require_http_methods(["POST", "GET"])
 def update(request, pk):
     # 조회 먼저 하고
     article = Article.objects.get(pk = pk)
@@ -84,12 +91,19 @@ def update(request, pk):
 
 
 # 단일 게시글 조회 후 삭제
+@login_required
+@require_http_methods(["POST"])
 def delete(request, pk):
     article = Article.objects.get(pk=pk)
     article.delete()
     # 렌더링? 리다이렉트? : POST요청
     return redirect('articles:index')
 
+
+@login_required
+@require_http_methods(["POST"
+                       
+                       ])
 def comments_create(request, pk):
     # 게시글 조회(QuerysetAPI)
     article = Article.objects.get(pk=pk)
@@ -110,5 +124,11 @@ def comments_create(request, pk):
     }
     return render(request, 'articles:detail.html', context)
 
-    
-
+def comments_delete(request, article_pk, comment_pk):
+    # 댓글 조회
+    comment = Comment.objects.get(pk=comment_pk)
+    # request.user : 로그인한 user
+    # comment.user : 댓글 작성한 user
+    if request.user == comment.user:
+        comment.delete()
+    return redirect('articles:detail', article_pk)
