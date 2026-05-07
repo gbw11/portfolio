@@ -135,5 +135,18 @@ def comments_delete(request, article_pk, comment_pk):
     if request.user == comment.user:
         comment.delete()
     return redirect('articles:detail', article_pk)
-    
 
+# 좋아요 / 좋아요 취소  : 중계 테이블에 기록이 되거나 삭제
+@login_required
+@require_http_methods(["POST"])
+def likes(request, article_pk):
+    article = Article.objects.get(pk=article_pk)
+    # 좋아요 / 좋아요 취소 : if - else 문
+    # 현재 로그인한 사용자가 이미 좋아요를 눌렀는지 확인
+    # 이미 좋아요를 눌렀다면 좋아요 취소
+    if request.user in article.like_users.all():
+        article.like_users.remove(request.user)
+    else: # 좋아요를 누르지 않았다면 좋아요 추가
+        article.like_users.add(request.user)
+
+    return redirect('articles:detail', article.pk)

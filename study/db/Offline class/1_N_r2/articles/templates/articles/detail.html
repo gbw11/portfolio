@@ -59,6 +59,21 @@
         <input type="submit" value="댓글 생성">
     </form>
 
+
+    <hr>
+
+    <form action="{% url "articles:likes" article.pk%}" method="POST">
+        {% csrf_token %}
+        <!-- 이미 좋아요를 눌렀다면-->
+        {% if request.user in article.like_users.all %}
+            <input type="submit" value = "좋아요 취소">
+        {% else %}
+            <input type="submit" value = "좋아요">
+        {% endif %}
+        <p> 좋아요 : {{article.like_users.all.count}}</p>
+    </form>
+
+
     <a href="{% url "articles:index" %}">HOME</a>
 
 {% endblock content %}

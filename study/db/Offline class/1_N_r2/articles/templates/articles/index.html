@@ -10,6 +10,10 @@
     {% comment %} 사용자 인증이 되었을때(로그인이 되어있을 때) {% endcomment %}
     {% if request.user.is_authenticated %}
 
+    <hr>
+    <a href="{% url "accounts:profile" user.username%}">my profile</a>
+    <hr>
+
     <form action="{% url "accounts:logout" %}" method="POST">
         {% csrf_token %}
         <input type="submit" value="logout">
@@ -40,7 +44,12 @@
     {% comment %} views.py에서 context로 넘겨준 key값 {% endcomment %}
     {% comment %} DTL for문 {% endcomment %}
     {% for article in articles %}
-        {% comment %} DTL 변수(콧수염괄호) {% endcomment %}
+        <p>작성자:
+            <a href="{% url "accounts:profile" article.user.username%}">
+                {{article.user}}
+            </a> 
+
+        </p>
         <p>글 id : {{article.pk}}</p>
         <a href="{% url "articles:detail" article.pk %}">
             <p>글 제목 : {{article.title}}</p>
