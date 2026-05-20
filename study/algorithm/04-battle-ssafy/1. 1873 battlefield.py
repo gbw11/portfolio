@@ -10,6 +10,7 @@ def move(y, x, cnt):
     act = activate[cnt]
     dy, dx = [-1, 1, 0, 0], [0, 0, -1, 1]
     d = {"U":0, "D":1, "L":2, "R":3, "S":4}
+
     see = ["^", "v", "<", ">"]
     act = d[act]
     if act == 4:
