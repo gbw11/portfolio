@@ -17,7 +17,8 @@ SSAFY 15기 · 백엔드/인프라와 프론트엔드를 오가며, **운영 가
 | Frontend | Next.js, React, Vue 3, Tailwind CSS |
 | Infra / DevOps | Docker Compose, Nginx, AWS EC2, Jenkins, GitHub Actions, Vercel, Render |
 | DB | PostgreSQL, MySQL, SQLite |
-| IoT / AI | Raspberry Pi, ROS2, MQTT, LLM(Claude) tool use |
+| IoT / Embedded | Raspberry Pi, Xen, Yocto, Zephyr RTOS, ROS2, MQTT |
+| AI | LLM(Claude) tool use |
 
 ---
 
@@ -30,6 +31,7 @@ SSAFY 15기 · 백엔드/인프라와 프론트엔드를 오가며, **운영 가
 | [**Circular Fashion**](projects/03-circular-fashion) | 2026.08 ~ 09 · SSAFY 특화 | 폐원단 업사이클 P2P 마켓 + 블록체인 이력 추적 | 인프라 · 지갑 인증 · 소재 도메인 | Spring Boot, React, Solidity, Jenkins |
 | [**SSAFY 급식봇**](projects/04-ssafy-lunch-bot) | 2026.08 ~ 09 | 매일 점심 메뉴·사진을 Mattermost로 자동 전송 | 1인 개발 | Python, GitHub Actions |
 | [**Richman**](projects/05-richman) | 2026.04 ~ 06 · SSAFY 관통 | 소비·주식·크립토 통합 + AI 챗봇 금융 플랫폼 | 주식 도메인 전담 · AI 주가 예측 | Django REST Framework, Vue 3, yfinance |
+| [**Xenova (페르세우스)**](projects/06-perseus) | 2026.10 ~ 11 · SSAFY 자율 | RPi4 + Xen 멀티 OS 관리 플랫폼, 자율주행 RC카로 VM 장애 대응 실증 | 팀장 · MQTT 계약 · 시나리오 앱 · 웹 콘솔 | Xen, Zephyr RTOS, MQTT, Spring Boot, React |
 
 각 프로젝트 폴더에 **문제 → 해결 → 결과** 중심의 상세 정리가 있습니다.
 
